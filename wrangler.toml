@@ -3,10 +3,7 @@ main = "src/index.ts"
 compatibility_date = "2026-05-13"
 
 [vars]
-# auto: prefer D1 when bound, then KV, then read-only ALIASES var.
-# d1/kv: force a backend; if binding is missing, falls back to read-only vars.
-# vars: always use read-only ALIASES var.
-CONFIG_BACKEND = "kv"
+CONFIG_BACKEND = "d1"
 DEFAULT_REGISTRY = "docker.io"
 ALIASES = "{}"
 # Safety default: blob/layer bytes are never proxied through the Worker.
@@ -15,18 +12,8 @@ BLOB_PROXY_FALLBACK = "error"
 # For production, prefer: wrangler secret put ADMIN_TOKEN
 # ADMIN_TOKEN = "change-me-for-local-dev-only"
 
-# D1 backend example:
-# Create: wrangler d1 create dockeralias
-# Migrate: wrangler d1 migrations apply dockeralias --local
-# Migrate remote: wrangler d1 migrations apply dockeralias --remote
-# [[d1_databases]]
-# binding = "ALIASES_DB"
-# database_name = "dockeralias"
-# database_id = "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"
-# migrations_dir = "migrations"
-
-# KV backend example:
-# Create: wrangler kv namespace create ALIASES_KV
-[[kv_namespaces]]
-binding = "ALIASES_KV"
-id = "4188e4362f434c7185579bfb9a41b8d3"
+[[d1_databases]]
+binding = "ALIASES_DB"
+database_name = "dockeralias"
+database_id = "ecf69e8c-29ff-41be-8c8c-d1b3c0c03066"
+migrations_dir = "migrations"
