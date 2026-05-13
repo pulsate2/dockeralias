@@ -1,0 +1,8 @@
+CREATE TABLE IF NOT EXISTS aliases (
+  alias TEXT PRIMARY KEY NOT NULL,
+  target TEXT NOT NULL,
+  created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  updated_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE INDEX IF NOT EXISTS idx_aliases_updated_at ON aliases(updated_at);
